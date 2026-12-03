@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="utf-8">
+
+<title>Inventario - FORUS-CD</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 15px 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.resumen{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card-resumen{
+    background:white;
+    padding:15px 20px;
+    border-radius:8px;
+    box-shadow:0 2px 4px rgba(0,0,0,.08);
+    min-width:150px;
+    text-align: center;
+}
+
+.card-resumen span{
+    display:block;
+    color:#666;
+    font-size:13px;
+}
+
+.card-resumen strong{
+    font-size:28px;
+    color:#38bdf8;
+}
+
+#buscar{
+    width:100%;
+    max-width:400px;
+    padding:10px;
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+th{
+    cursor:pointer;
+    position:sticky;
+    top:0;
+    z-index:5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+th {
+    background: #f3f4f6;
+}
+
+tr:hover {
+    background: #f9fafb;
+}
+
+.navegacion {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+
+.btn-nav {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-nav:hover {
+    background: #1d4ed8;
+}
+
+.btn-nav:visited {
+    color: white;
+}
+
+.nav-header {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-header a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.nav-header a:hover {
+    background: rgba(255,255,255,.15);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Inventario de Impresoras - FORUS-CD</h1>
+
+<div class="nav-header">
+
+<a href="index.html">🏠 Inicio</a>
+
+<a href="alertas.html">⚠️ Alertas</a>
+
+<a href="instalaciones.html">🔧 Instalaciones</a>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<input
+    type="text"
+    id="buscar"
+    placeholder="🔍 Buscar equipo, serie, modelo o IP..."
+>
+
+<table id="tabla">
+
+<thead>
+
+<tr>
+<th onclick="ordenarTabla(0)">#</th>
+<th onclick="ordenarTabla(1)">Nombre ↕</th>
+<th onclick="ordenarTabla(2)">Serie ↕</th>
+<th onclick="ordenarTabla(3)">Modelo ↕</th>
+<th onclick="ordenarTabla(4)">IP ↕</th>
+<th onclick="ordenarTabla(5)">Negro ↕</th>
+<th onclick="ordenarTabla(6)">Color ↕</th>
+<th onclick="ordenarTabla(7)">Total ↕</th>
+<th onclick="ordenarTabla(8)">Estado ↕</th>
+<th onclick="ordenarTabla(9)">Última lectura</th>
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+            <tr>
+            <td>1</td>
+            <td>Xerox OFIS JOHANNA B625 MFP (FF:45:FC)</td>
+            <td><a href="FORUS-CD-5321614983.html">5321614983</a></td>
+            <td>Xerox VersaLink B625</td>
+            <td>10.0.32.53</td>
+            <td>59.510</td>
+            <td>-</td>
+            <td>59.510</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:48</td>
+            </tr>
+            
+            <tr>
+            <td>2</td>
+            <td>Xerox Rosa AvendaÃ±o VersaLink B415 MFP (00:B6:75)</td>
+            <td><a href="FORUS-CD-5330196086.html">5330196086</a></td>
+            <td>Xerox VersaLink B415</td>
+            <td>10.0.32.56</td>
+            <td>9.010</td>
+            <td>-</td>
+            <td>9.010</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:49</td>
+            </tr>
+            
+            <tr>
+            <td>3</td>
+            <td>Xerox JAULA TRASPASO B625 MFP (FF:40:20)</td>
+            <td><a href="FORUS-CD-5321614819.html">5321614819</a></td>
+            <td>Xerox VersaLink B625</td>
+            <td>10.0.32.57</td>
+            <td>17.773</td>
+            <td>-</td>
+            <td>17.773</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:50</td>
+            </tr>
+            
+            <tr>
+            <td>4</td>
+            <td>Xerox OFIS ADMIN B625 MFP (FF:45:FA)</td>
+            <td><a href="FORUS-CD-5321614991.html">5321614991</a></td>
+            <td>Xerox VersaLink B625</td>
+            <td>10.0.32.68</td>
+            <td>55.321</td>
+            <td>-</td>
+            <td>55.321</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:50</td>
+            </tr>
+            
+            <tr>
+            <td>5</td>
+            <td>Xerox GUIAS NAVE 1 B625 MFP (FF:45:27)</td>
+            <td><a href="FORUS-CD-5321615009.html">5321615009</a></td>
+            <td>Xerox VersaLink B625</td>
+            <td>10.0.32.90</td>
+            <td>52.645</td>
+            <td>-</td>
+            <td>52.645</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:51</td>
+            </tr>
+            
+            <tr>
+            <td>6</td>
+            <td>Xerox DESPACHO AltaLink B8170 (A9:CA:B1)</td>
+            <td><a href="FORUS-CD-3747918618.html">3747918618</a></td>
+            <td>Xerox AltaLink B8170</td>
+            <td>10.0.32.91</td>
+            <td>54.739</td>
+            <td>-</td>
+            <td>54.739</td>
+            <td>🟢</td>
+            <td>03-12-2026 10:58:52</td>
+            </tr>
+            
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+const buscar =
+    document.getElementById("buscar");
+
+buscar.addEventListener(
+    "keyup",
+    function() {
+
+        const filtro =
+            this.value.toLowerCase();
+
+        document
+            .querySelectorAll(
+                "#tabla tbody tr"
+            )
+            .forEach(fila => {
+
+                fila.style.display =
+                    fila.textContent
+                    .toLowerCase()
+                    .includes(filtro)
+                    ? ""
+                    : "none";
+
+            });
+
+    }
+);
+
+let columnaActual = -1;
+let ascendente = true;
+
+function ordenarTabla(columna)
+{
+    const tbody =
+        document.querySelector(
+            "#tabla tbody"
+        );
+
+    const filas =
+        Array.from(
+            tbody.querySelectorAll("tr")
+        );
+
+    if (columnaActual === columna)
+    {
+        ascendente = !ascendente;
+    }
+    else
+    {
+        columnaActual = columna;
+        ascendente = true;
+    }
+
+    filas.sort((a, b) => {
+
+        let aVal =
+            a.cells[columna]
+            .innerText
+            .trim();
+
+        let bVal =
+            b.cells[columna]
+            .innerText
+            .trim();
+
+        const aNum =
+            parseFloat(
+                aVal.replace(/\./g, "")
+            );
+
+        const bNum =
+            parseFloat(
+                bVal.replace(/\./g, "")
+            );
+
+        if (
+            !isNaN(aNum)
+            &&
+            !isNaN(bNum)
+        )
+        {
+            return ascendente
+                ? aNum - bNum
+                : bNum - aNum;
+        }
+
+        return ascendente
+            ? aVal.localeCompare(
+                bVal,
+                undefined,
+                {numeric:true}
+            )
+            : bVal.localeCompare(
+                aVal,
+                undefined,
+                {numeric:true}
+            );
+
+    });
+
+    tbody.innerHTML = "";
+
+    filas.forEach(
+        fila =>
+        tbody.appendChild(fila)
+    );
+
+    actualizarNumeracion();
+}
+
+function actualizarNumeracion()
+{
+    document
+        .querySelectorAll("#tabla tbody tr")
+        .forEach((fila, indice) => {
+
+            fila.cells[0].innerText =
+                indice + 1;
+
+        });
+}
+
+</script>
+
+
+</body>
+
+</html>
