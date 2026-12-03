@@ -1,0 +1,16 @@
+{
+    "habilitado": true,
+
+    "destinatarios": [
+        "rhernandez@cynersis.cl",
+        "mgarrido@cynersis.cl",
+        "pmora@cynersis.cl",
+        "multiprint@uahurtado.cl"
+    ],
+
+    "eventos": {
+        "advertencia": false,
+        "alerta": true,
+        "instalacion": true
+    }
+}

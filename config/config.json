@@ -1,0 +1,38 @@
+{
+  "version": "2.0",
+
+  "cliente": {
+    "nombre": "FORUS-CD"
+  },
+
+  "snmp": {
+    "community": "public",
+    "timeout": 2,
+    "retries": 1
+  },
+
+  "escaneo": {
+    "habilitado": true,
+    "intervalo_horas": 24
+  },
+
+  "listado": [
+  "10.0.32.91", "10.0.32.56", "10.0.32.57", "10.0.32.53", "10.0.32.68",
+  "10.0.32.90","10.0.32.58"
+],
+
+  "rangos": [
+    "172.16.79.2-172.16.79.3"
+  ],
+
+  "github": {
+    "habilitado": false,
+    "repositorio": "",
+    "branch": "main"
+  },
+
+  "dashboard": {
+    "titulo": "IM-V2",
+    "actualizacion_minutos": 5
+  }
+}
